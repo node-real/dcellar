@@ -14,6 +14,7 @@ import { DCLink } from '@/components/common/DCLink';
 const walletConnectProjectId = process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID?.trim() ?? '';
 
 if (typeof window !== 'undefined' && !walletConnectProjectId) {
+  // eslint-disable-next-line no-console
   console.warn(
     'WalletConnect is disabled. Set NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID before building dcellar-web-ui.',
   );
