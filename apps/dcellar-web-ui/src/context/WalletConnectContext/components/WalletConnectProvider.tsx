@@ -7,19 +7,25 @@ import { GREENFIELD_CHAIN_ID } from '@/base/env';
 import { metaMask, trustWallet, walletConnect } from '@totejs/walletkit/wallets';
 import * as Sentry from '@sentry/nextjs';
 import { reportEvent } from '@/utils/gtag';
-import * as process from 'process';
 import { ReactNode } from 'react';
 import { customTheme } from '@/base/theme/wallet';
 import { DCLink } from '@/components/common/DCLink';
+
+const walletConnectProjectId = process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID?.trim() ?? '';
+
+if (typeof window !== 'undefined' && !walletConnectProjectId) {
+  console.warn(
+    'WalletConnect is disabled. Set NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID before building dcellar-web-ui.',
+  );
+}
 
 const config = createConfig(
   getDefaultConfig({
     chains: [bscChain, greenFieldChain],
     appName: 'Connect a Wallet',
     autoConnect: true,
-    /* WC 2.0 requires a project ID (get one here: https://cloud.walletconnect.com/sign-in) */
-    walletConnectProjectId: '89848e3205cafe0bf76c91aa1aaa71d0',
-    connectors: [trustWallet(), metaMask(), walletConnect()],
+    walletConnectProjectId,
+    connectors: [trustWallet(), metaMask(), ...(walletConnectProjectId ? [walletConnect()] : [])],
   }),
 );
 
