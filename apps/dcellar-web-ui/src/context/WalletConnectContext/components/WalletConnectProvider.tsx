@@ -8,7 +8,6 @@ import { WalletKitOptions, WalletKitProvider, getDefaultConfig } from '@node-rea
 import '@node-real/walletkit/styles.css';
 import { metaMask, trustWallet, walletConnect } from '@node-real/walletkit/wallets';
 import * as Sentry from '@sentry/nextjs';
-import * as process from 'process';
 import { ReactNode } from 'react';
 import { WagmiConfig, createConfig } from 'wagmi';
 import * as flatted from 'flatted';
@@ -19,7 +18,7 @@ const config = createConfig(
     autoConnect: true,
     appName: 'Connect a Wallet',
     /* WC 2.0 requires a project ID (get one here: https://cloud.walletconnect.com/sign-in) */
-    walletConnectProjectId: '89848e3205cafe0bf76c91aa1aaa71d0',
+    walletConnectProjectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID!,
     chains: [bscChain, greenFieldChain],
     connectors: [
       // trustWallet(),
