@@ -78,6 +78,11 @@ jobs:
 
   dcellar-web-ui-prod-deploy-with-testnet:
     needs: [pre-check]
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: write
+      issues: write
     if: ((needs.pre-check.outputs.is_valid_ref == 'valid') && (inputs.project == 'dcellar-web-ui') && (inputs.environment == 'testnet'))
     uses: node-real/public-github-workflows/.github/workflows/dcellar-web-ui-prod-testnet-cicd.yml@main
     secrets: inherit
